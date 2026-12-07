@@ -1,0 +1,16 @@
+# Platformmappen worden in GitHub Actions gemaakt (flutter create)
+/android/
+/ios/
+/linux/
+/macos/
+/windows/
+/web/
+/test/
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.lock
+*.iml
+.idea/
