@@ -1,7 +1,7 @@
 name: lelicloud
 description: LeliCloud – je foto's op je eigen server, met automatische back-up.
 publish_to: 'none'
-version: 0.1.2+3
+version: 0.3.1+6
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
@@ -21,6 +21,7 @@ dependencies:
   workmanager: ^0.5.2
   share_plus: ^10.0.0
   video_player: ^2.9.1
+  file_picker: 8.1.4
 
 dev_dependencies:
   flutter_launcher_icons: ^0.14.1

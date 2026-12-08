@@ -5,10 +5,12 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'backup.dart';
 import 'screens/account_screen.dart';
 import 'screens/albums_screen.dart';
-import 'screens/backup_screen.dart';
 import 'screens/backup_setup_screen.dart';
 import 'screens/login_screen.dart';
+import 'screens/files_screen.dart';
+import 'screens/people_screen.dart';
 import 'screens/photos_screen.dart';
+import 'screens/splash_screen.dart';
 import 'settings.dart';
 import 'theme.dart';
 
@@ -36,7 +38,8 @@ class LeliCloudApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      home: const Root(),
+      // Eerst het opstartscherm, daarna inloggen / back-up instellen / de app
+      home: SplashScreen(next: (_) => const Root()),
     );
   }
 }
@@ -100,7 +103,8 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       body: IndexedStack(index: _tab, children: const [
         PhotosScreen(),
         AlbumsScreen(),
-        BackupScreen(),
+        PeopleScreen(),
+        FilesScreen(),
         AccountScreen(),
       ]),
       bottomNavigationBar: NavigationBar(
@@ -109,7 +113,8 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
         destinations: const [
           NavigationDestination(icon: Icon(Icons.photo_outlined), selectedIcon: Icon(Icons.photo), label: "Foto's"),
           NavigationDestination(icon: Icon(Icons.photo_library_outlined), selectedIcon: Icon(Icons.photo_library), label: 'Albums'),
-          NavigationDestination(icon: Icon(Icons.cloud_upload_outlined), selectedIcon: Icon(Icons.cloud_upload), label: 'Back-up'),
+          NavigationDestination(icon: Icon(Icons.people_outline), selectedIcon: Icon(Icons.people), label: 'Personen'),
+          NavigationDestination(icon: Icon(Icons.folder_outlined), selectedIcon: Icon(Icons.folder), label: 'Bestanden'),
           NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Account'),
         ],
       ),

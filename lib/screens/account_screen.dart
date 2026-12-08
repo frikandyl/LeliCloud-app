@@ -6,6 +6,7 @@ import '../main.dart';
 import '../settings.dart';
 import '../theme.dart';
 import '../widgets/brand.dart';
+import 'backup_screen.dart';
 
 class AccountScreen extends StatefulWidget {
   const AccountScreen({super.key});
@@ -113,6 +114,16 @@ class _AccountScreenState extends State<AccountScreen> {
           ),
           const SizedBox(height: 12),
           Card(
+            child: ListTile(
+              leading: const Icon(Icons.cloud_upload_outlined, color: LC.blue),
+              title: const Text('Back-up van je telefoon'),
+              subtitle: const Text("Instellingen en voortgang van de automatische back-up"),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const BackupScreen())),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
             child: Column(children: [
               ListTile(
                 leading: const Icon(Icons.verified_user_outlined),
@@ -124,7 +135,7 @@ class _AccountScreenState extends State<AccountScreen> {
                         : 'Uit · instellen kan via de website (klik op je naam)'),
               ),
               ListTile(leading: const Icon(Icons.dns_outlined), title: const Text('Server'), subtitle: Text(Settings.server)),
-              ListTile(leading: const Icon(Icons.info_outline), title: const Text('Versie'), subtitle: Text('App 0.1.1 · server ${me?['version'] ?? '…'}')),
+              ListTile(leading: const Icon(Icons.info_outline), title: const Text('Versie'), subtitle: Text('App 0.3.1 · server ${me?['version'] ?? '…'}')),
             ]),
           ),
           const SizedBox(height: 16),

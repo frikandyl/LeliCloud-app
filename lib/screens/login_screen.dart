@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../api.dart';
 import '../main.dart';
+import 'splash_screen.dart';
 import '../settings.dart';
 import '../theme.dart';
 import '../widgets/brand.dart';
@@ -48,7 +49,10 @@ class _LoginScreenState extends State<LoginScreen> {
       await Settings.setUsername(_user.text.trim());
       await Settings.setToken(r['token'] as String);
       if (!mounted) return;
-      Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (_) => const Root()), (_) => false);
+      final name = ((r['user'] as Map?)?['display_name'] as String?) ?? _user.text.trim();
+      // "Welkom terug, <naam>" en dan door naar de app
+      Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (_) => SplashScreen(login: true, name: name, next: (_) => const Root())), (_) => false);
     } on ApiException catch (e) {
       setState(() => _error = e.message);
       if (e.message.contains('opnieuw in')) setState(() => _mfaToken = null);

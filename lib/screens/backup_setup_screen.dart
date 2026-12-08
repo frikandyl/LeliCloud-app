@@ -115,7 +115,7 @@ class _BackupSetupScreenState extends State<BackupSetupScreen> {
           Text('Welkom bij LeliCloud!', style: h.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
           const Text("LeliCloud kan de foto's en video's op deze telefoon automatisch bewaren op je eigen server. "
-              'Je kunt dit later altijd wijzigen onder Back-up.'),
+              'Je kunt dit later altijd wijzigen onder Account → Back-up.'),
           const SizedBox(height: 20),
         ],
         Text('Wat wil je back-uppen?', style: h.titleMedium?.copyWith(fontWeight: FontWeight.w700)),

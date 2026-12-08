@@ -79,11 +79,11 @@ Mislukt een build? Open de rode stap, kopieer de laatste 30 regels van de foutme
 
 | Bestand | Wat het doet |
 |---|---|
-| `lib/main.dart` | start, inlogcontrole, de vier tabbladen, back-up starten als de app opent |
+| `lib/main.dart` | start, inlogcontrole, de vijf tabbladen, back-up starten als de app opent |
 | `lib/api.dart` | alle verzoeken naar de LeliCloud-server |
 | `lib/settings.dart` | instellingen (serveradres, back-upkeuzes) en de inlogsleutel (versleuteld opgeslagen) |
 | `lib/backup.dart` | de back-up: foto's zoeken, wifi controleren, uploaden, achtergrondtaak op Android |
-| `lib/screens/` | de schermen: inloggen, back-up instellen, foto's, viewer, albums en delen, back-up, account |
+| `lib/screens/` | de schermen: opstartscherm (`splash_screen.dart`), inloggen, back-up instellen, foto's, viewer, albums en delen, personen, bestanden, back-up, account |
 | `lib/widgets/` | het logo en de previews |
 | `ci/patch_platforms.py` | Android-/iOS-instellingen (rechten, naam, versies) |
 | `.github/workflows/build.yml` | het bouwen bij GitHub |

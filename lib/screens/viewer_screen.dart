@@ -3,6 +3,7 @@ import 'package:video_player/video_player.dart';
 
 import '../api.dart';
 import '../theme.dart';
+import 'people_screen.dart' show AssetFaces;
 
 /// Foto's en video's schermvullend bekijken, vegen voor de volgende.
 class ViewerScreen extends StatefulWidget {
@@ -61,6 +62,7 @@ class _ViewerScreenState extends State<ViewerScreen> {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            if (_a['mine'] != false) AssetFaces(api: widget.api, assetId: _a['id'] as int),
             _row(Icons.event, 'Datum', taken == null ? '–' : fmtFull.format(taken)),
             _row(Icons.place_outlined, 'Locatie', place.isEmpty ? 'Geen locatie' : place),
             if (d['owner'] != null) _row(Icons.person_outline, 'Van', d['owner'] as String),
